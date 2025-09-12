@@ -31,9 +31,12 @@ function ImageWithFallback({ src, alt, fallbackIcon }) {
     );
   }
 
+  // Use image-proxy for external URLs
+  const proxiedSrc = src.startsWith('http') ? `/api/image-proxy?url=${encodeURIComponent(src)}` : src;
+
   return (
     <img
-      src={src}
+      src={proxiedSrc}
       alt={alt}
       className={styles.previewImage}
       onError={() => setHasError(true)}

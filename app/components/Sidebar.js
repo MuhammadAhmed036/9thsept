@@ -17,20 +17,36 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
 
   return (
     <>
+      {/* Mobile Backdrop */}
+      {sidebarOpen && (
+        <div
+          className="d-md-none"
+          style={{ 
+            position: 'fixed', 
+            inset: 0, 
+            background: 'rgba(0,0,0,0.6)', 
+            zIndex: 999,
+            backdropFilter: 'blur(2px)',
+            transition: 'all 0.3s ease'
+          }}
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      
       {/* Sidebar */}
       <div className={`${styles.sidebar} ${sidebarOpen ? styles.open : ''}`}>
-        {sidebarOpen && (
-          <div
-            className="d-md-none"
-            style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 999 }}
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
         <div className={styles.sidebarHeader}>
           <div className={styles.sidebarLogo}>
             <Image src="/safecity.jpeg" width={45} height={45} alt="Logo" />
             <span>SafeCity Admin</span>
           </div>
+          <button
+            className={`${styles.sidebarClose} d-md-none`}
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
         </div>
         <div className="p-3">
           <div className="mb-4">

@@ -240,8 +240,9 @@ export default function DashboardPage() {
       <div className={styles.mainContent}>
         <div className={styles.dashboardHeader}>
           <button
-            className={`btn btn-outline-secondary d-md-none me-3`}
+            className={`${styles.mobileMenuToggle} d-md-none me-3`}
             onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Toggle navigation menu"
           >
             <i className="bi bi-list"></i>
           </button>

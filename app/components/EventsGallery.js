@@ -106,11 +106,14 @@ export default function EventsGallery() {
           >
             <div style={{ aspectRatio: '4 / 3', width: '100%', overflow: 'hidden' }}>
               <img
-                src={img.url}
+                src={img.url ? `/api/image-proxy?url=${encodeURIComponent(img.url)}` : '/stream-placeholder.svg'}
                 alt={`event ${img.event_id || ''}`}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 loading="lazy"
-                onError={(e) => { e.currentTarget.style.opacity = 0.3; }}
+                onError={(e) => { 
+                  e.currentTarget.style.opacity = 0.3;
+                  e.currentTarget.src = '/stream-placeholder.svg';
+                }}
               />
             </div>
             <figcaption style={{ padding: '8px 10px', fontSize: 13 }}>

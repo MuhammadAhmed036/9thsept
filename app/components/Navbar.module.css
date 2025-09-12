@@ -1,0 +1,170 @@
+/* Navbar Mobile Responsive Styles */
+.navbar {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.navbarBrand {
+  transition: transform 0.3s ease;
+}
+
+.navbarBrand:hover {
+  transform: scale(1.05);
+}
+
+/* Mobile hamburger button styling */
+.navbarToggler {
+  border: 2px solid #4361ee !important;
+  border-radius: 8px !important;
+  padding: 0.5rem !important;
+  transition: all 0.3s ease;
+}
+
+.navbarToggler:hover {
+  background-color: #4361ee !important;
+  transform: scale(1.05);
+}
+
+.navbarToggler:focus {
+  box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25) !important;
+}
+
+.navbarTogglerIcon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2867, 97, 238, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.navbarToggler:hover .navbarTogglerIcon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Navigation links styling */
+.navLink {
+  position: relative;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 0 0.25rem;
+  padding: 0.5rem 1rem !important;
+}
+
+.navLink:hover {
+  background-color: rgba(67, 97, 238, 0.1);
+  color: #4361ee !important;
+  transform: translateY(-2px);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4361ee, #4cc9f0);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navLink:hover::after {
+  width: 80%;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 991.98px) {
+  .navbarCollapse {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    margin-top: 1rem;
+    padding: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .navLink {
+    margin: 0.25rem 0;
+    padding: 0.75rem 1rem !important;
+    border-radius: 8px;
+  }
+  
+  .navLink:hover {
+    background-color: rgba(67, 97, 238, 0.1);
+    transform: translateX(5px);
+  }
+  
+  .navLink::after {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    padding: 0.5rem 1rem !important;
+  }
+  
+  .navbarBrand img {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  
+  .navLink {
+    font-size: 1.1rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .navbarCollapse {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+  }
+}
+
+/* Touch-friendly improvements for mobile */
+@media (max-width: 768px) and (pointer: coarse) {
+  .navLink {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .navbarToggler {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Animation for mobile menu */
+.navbarCollapse {
+  transition: all 0.3s ease;
+}
+
+.navbarCollapse.show {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo hover effect */
+.navbarBrand:hover {
+  filter: brightness(1.1);
+}
+
+/* Active state for navigation items */
+.navItem.active .navLink {
+  background-color: rgba(67, 97, 238, 0.15);
+  color: #4361ee !important;
+  font-weight: 600;
+}
+
+.navItem.active .navLink::after {
+  width: 80%;
+}
